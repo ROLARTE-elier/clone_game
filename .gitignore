@@ -1,0 +1,7 @@
+# 忽略其他游戏文件夹
+clear_TNT/
+snack/
+
+# 忽略系统文件
+.DS_Store
+Thumbs.db

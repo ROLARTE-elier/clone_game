@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">2048</h1>
+            <div class="scores">
+                <div class="score-container">
+                    <span class="score-label">得分</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-container">
+                    <span class="score-label">最高分</span>
+                    <span class="score-value" id="best-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-intro">
+            <p><strong>玩法：</strong>使用 <strong>方向键</strong> 移动方块。当两个相同数字的方块碰撞时，它们会<strong>合并成一个！</strong></p>
+        </div>
+
+        <div class="game-controls">
+            <button class="btn btn-new-game" id="new-game-btn">新游戏</button>
+            <button class="btn btn-undo" id="undo-btn">撤销</button>
+        </div>
+
+        <div class="game-container">
+            <div class="grid-container" id="grid-container">
+                <!-- 背景网格 -->
+                <div class="grid-background">
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                        <div class="grid-cell"></div>
+                    </div>
+                </div>
+                <!-- 数字方块容器 -->
+                <div class="tile-container" id="tile-container"></div>
+            </div>
+        </div>
+
+        <!-- 游戏结束遮罩 -->
+        <div class="game-message" id="game-message">
+            <div class="message-content">
+                <p class="message-text" id="message-text">游戏结束！</p>
+                <button class="btn btn-new-game" id="try-again-btn">再试一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
