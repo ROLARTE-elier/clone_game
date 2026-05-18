@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨扫雷</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="decoration">⭐</div>
+    <div class="decoration">✨</div>
+    <div class="decoration">💫</div>
+    <div class="decoration">🌟</div>
+    <div class="decoration">🌸</div>
+    <div class="decoration">🌺</div>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">💣 温馨扫雷</h1>
+            <div class="difficulty-selector">
+                <span>难度：</span>
+                <button class="diff-btn easy" data-difficulty="easy">🌱 简单</button>
+                <button class="diff-btn medium" data-difficulty="medium">🌿 中等</button>
+                <button class="diff-btn hard" data-difficulty="hard">🌳 困难</button>
+            </div>
+            <div class="layout-selector">
+                <span>布局：</span>
+                <button class="layout-btn" data-layout="grid">⬜ 方格</button>
+                <button class="layout-btn active" data-layout="hex">🔷 蜂窝</button>
+            </div>
+        </header>
+
+        <div class="game-info">
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="info-label">剩余地雷</span>
+                    <span class="info-value mine-count">0</span>
+                </div>
+                <button class="reset-btn" onclick="resetGame()">😊</button>
+                <div class="info-item">
+                    <span class="info-label">时间</span>
+                    <span class="info-value timer">000</span>
+                </div>
+            </div>
+            <div class="game-status"></div>
+        </div>
+
+        <div class="game-board-wrapper">
+    <div class="game-board" id="gameBoard"></div>
+</div>
+
+        <div class="game-rules">
+            <h3>游戏规则</h3>
+            <ul>
+                <li>左键点击：揭开格子</li>
+                <li>右键点击：标记/取消标记地雷</li>
+                <li id="rule-neighbors">数字表示周围6格内的地雷数量</li>
+                <li>揭开所有非地雷格子即可获胜</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="game-overlay" id="gameOverlay">
+        <div class="game-modal">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h2 class="modal-title" id="modalTitle">恭喜获胜！</h2>
+            <p class="modal-message" id="modalMessage">用时：000秒</p>
+            <p class="revive-info" id="reviveInfo" style="display: none;">今日剩余复活次数：<span id="reviveCount">5</span>次</p>
+            <div class="modal-buttons">
+                <button class="modal-btn revive" id="reviveBtn" style="display: none;" onclick="reviveGame()">❤️ 复活</button>
+                <button class="modal-btn primary" onclick="resetGame()">🔄 再来一局</button>
+                <button class="modal-btn secondary" onclick="closeModal()">✋ 暂时不玩了</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
