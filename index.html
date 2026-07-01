@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>像素机甲对战 - Mech vs Combat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a15;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
+
+    .game-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .game-title {
+      color: #00ff88;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+      letter-spacing: 4px;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      border: 4px solid #333355;
+      border-radius: 4px;
+      box-shadow: 
+        0 0 30px rgba(74, 158, 255, 0.3),
+        0 0 60px rgba(255, 74, 74, 0.2),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+      background: #000;
+    }
+
+    #gameCanvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .controls-hint {
+      display: flex;
+      gap: 40px;
+      color: #666688;
+      font-size: 12px;
+    }
+
+    .control-group {
+      text-align: center;
+    }
+
+    .control-group h3 {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .control-group.p1 h3 {
+      color: #4a9eff;
+    }
+
+    .control-group.p2 h3 {
+      color: #ff4a4a;
+    }
+
+    .control-keys {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .key {
+      background: #222233;
+      border: 1px solid #444466;
+      border-radius: 4px;
+      padding: 4px 8px;
+      color: #aaaacc;
+      font-size: 11px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .scanlines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <div class="game-title">MECH VS COMBAT</div>
+    
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="800" height="450"></canvas>
+      <div class="scanlines"></div>
+    </div>
+
+    <div class="controls-hint">
+      <div class="control-group p1">
+        <h3>玩家 1</h3>
+        <div class="control-keys">
+          <span class="key">W</span>
+          <span class="key">A</span>
+          <span class="key">S</span>
+          <span class="key">D</span>
+          <span class="key">F</span>
+          <span class="key">G</span>
+        </div>
+      </div>
+      <div class="control-group p2">
+        <h3>玩家 2</h3>
+        <div class="control-keys">
+          <span class="key">↑</span>
+          <span class="key">←</span>
+          <span class="key">↓</span>
+          <span class="key">→</span>
+          <span class="key">K</span>
+          <span class="key">L</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/mech.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
